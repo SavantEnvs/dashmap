@@ -1,0 +1,10 @@
+project: savantenvs/dashmap
+target: fuzz-ops-map
+duration: 90
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-ops-map/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_ops_map
+    libfuzzer: true
+    timeout: 10

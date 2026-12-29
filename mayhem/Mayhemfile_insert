@@ -1,0 +1,10 @@
+project: savantenvs/dashmap
+target: insert
+duration: 90
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/insert/testsuite
+cmds:
+  - cmd: /mayhem/insert
+    libfuzzer: true
+    timeout: 10

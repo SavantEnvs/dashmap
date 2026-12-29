@@ -1,0 +1,10 @@
+project: savantenvs/dashmap
+target: fuzz-serde-json
+duration: 90
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-serde-json/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_serde_json
+    libfuzzer: true
+    timeout: 10

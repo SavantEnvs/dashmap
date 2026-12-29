@@ -1,0 +1,63 @@
+[package]
+name = "dashmap-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+arbitrary = { version = "1", features = ["derive"] }
+
+[dependencies.dashmap]
+path = "../.."
+features = ["serde", "arbitrary"]
+
+# Keep this crate out of the upstream workspace/package.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "insert"
+path = "fuzz_targets/insert.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "insert_set"
+path = "fuzz_targets/insert_set.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_ops_map"
+path = "fuzz_targets/fuzz_ops_map.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_set_ops"
+path = "fuzz_targets/fuzz_set_ops.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_serde_json"
+path = "fuzz_targets/fuzz_serde_json.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_arbitrary_impl"
+path = "fuzz_targets/fuzz_arbitrary_impl.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_concurrent"
+path = "fuzz_targets/fuzz_concurrent.rs"
+test = false
+doc = false
